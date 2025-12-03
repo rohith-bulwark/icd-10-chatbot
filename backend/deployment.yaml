@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icd10-rag-backend
+  labels:
+    app: icd10-rag-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: icd10-rag-backend
+  template:
+    metadata:
+      labels:
+        app: icd10-rag-backend
+    spec:
+      containers:
+        - name: icd10-rag-backend
+          image: YOUR_DOCKER_REGISTRY/icd10-rag-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-api-secret
+                  key: GEMINI_API_KEY
